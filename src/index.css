@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Racing+Sans+One&family=Bebas+Neue&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+body {
+    @apply bg-black text-white font-sans overflow-x-hidden min-h-screen;
+}
+
+  ::selection {
+    background-color: rgba(100, 150, 255, 0.6);
+    color: #ffffff;
+  }
+}
+
+@layer components {
+  .button-cosmic {
+    @apply relative inline-flex items-center justify-center px-6 py-3 font-semibold tracking-wide uppercase rounded-full overflow-hidden transition-all duration-300 backdrop-blur-md text-white;
+    background-color: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(100, 150, 255, 0.3);
+  }
+
+  .button-cosmic::before {
+    content: "";
+    @apply absolute inset-0 transition-opacity duration-500;
+    background: linear-gradient(to right, rgba(100, 150, 255, 0.2), rgba(150, 100, 255, 0.1), rgba(100, 150, 255, 0.2));
+    opacity: 0.7;
+  }
+
+  .button-cosmic::after {
+    content: "";
+    @apply absolute inset-0 transition-opacity duration-500;
+    background-color: rgba(255, 255, 255, 0.05);
+    opacity: 0;
+  }
+
+  .button-cosmic:hover::before {
+    opacity: 1;
+  }
+
+  .button-cosmic:hover::after {
+    opacity: 1;
+  }
+
+  .button-cosmic:hover {
+    border-color: rgba(100, 150, 255, 0.6);
+    box-shadow: 0 0 30px rgba(100, 150, 255, 0.8);
+  }
+
+  .panel-glass {
+    @apply bg-black/30 backdrop-blur-xl border border-white/10 rounded-3xl;
+  }
+}
